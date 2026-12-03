@@ -1,3 +1,51 @@
+
+/* ── The Near Future Weekly: one call to action everywhere ── */
+(function () {
+  'use strict';
+  var HEAD = 'The Near Future Weekly.';
+  var SUB = 'Every Monday: Detroit\'s young builders, plus the grants, programs and deadlines open right now. Free.';
+  function run() {
+    var h = document.querySelector('.anf-news-head'); if (h) h.textContent = HEAD;
+    var sb = document.querySelector('.anf-news-sub'); if (sb) sb.textContent = SUB;
+    var ok = document.getElementById('anf-news-success'); if (ok) ok.textContent = 'You\'re in. See you Monday.';
+    var btn = document.querySelector('.anf-news-btn'); if (btn) btn.innerHTML = 'Get it &rarr;';
+    var follow = document.querySelector('.anf-follow');
+    if (!follow || document.getElementById('anf-weekly-inline')) return;
+    if (!document.getElementById('anf-weekly-css')) {
+      var st = document.createElement('style'); st.id = 'anf-weekly-css';
+      st.textContent = '.anf-weekly{max-width:720px;margin:72px auto 0;padding:44px var(--pad,24px);border:0.5px solid var(--fg-dim);background:var(--fg-faint);text-align:center}' +
+        '.anf-weekly-eyebrow{font-size:9px;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--fg-mid);margin-bottom:14px}' +
+        '.anf-weekly-head{font-family:var(--font-serif);font-size:clamp(24px,3.2vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}' +
+        '.anf-weekly-sub{font-size:14px;font-weight:300;line-height:1.7;color:var(--fg-mid);max-width:520px;margin:0 auto 22px}' +
+        '.anf-weekly form{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap}' +
+        '.anf-weekly input[type=email]{flex:1 1 220px;background:transparent;border:.5px solid rgba(245,243,238,.3);color:var(--fg);padding:14px 16px;font-family:var(--font-sans);font-size:14px}' +
+        '.anf-weekly button{background:var(--fg);color:#080808;border:none;padding:14px 22px;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;font-family:var(--font-sans)}' +
+        '.anf-weekly-ok{display:none;font-size:14px;color:var(--fg);margin-top:4px}';
+      document.head.appendChild(st);
+    }
+    var box = document.createElement('section');
+    box.className = 'anf-weekly'; box.id = 'anf-weekly-inline';
+    box.innerHTML = '<p class="anf-weekly-eyebrow">The Near Future Weekly</p>' +
+      '<h2 class="anf-weekly-head">Meet the next builder before everyone else does.</h2>' +
+      '<p class="anf-weekly-sub">' + SUB + '</p>' +
+      '<form name="newsletter-signup" method="POST"><input type="hidden" name="form-name" value="newsletter-signup">' +
+      '<input type="hidden" name="source" value="story-' + location.pathname.split('/').pop().replace('.html','') + '">' +
+      '<input type="email" name="email" placeholder="your@email.com" required autocomplete="email"><button type="submit">Get it &rarr;</button></form>' +
+      '<p class="anf-weekly-ok">You\'re in. See you Monday.</p>';
+    follow.parentNode.insertBefore(box, follow);
+    var f = box.querySelector('form');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(f)).toString() })
+        .then(function () { f.style.display = 'none'; box.querySelector('.anf-weekly-ok').style.display = 'block';
+          try { localStorage.setItem('anf_newsletter', '1'); } catch (x) {} })
+        .catch(function () { f.querySelector('button').textContent = 'Try again'; });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
 /* ═══════════════════════════════════════════════════
    A NEAR FUTURE — Newsletter Signup Card
    Self-contained: injects CSS + HTML if not present.
@@ -41,8 +89,8 @@
       '<div class="anf-news-card" id="anf-news-card">' +
         '<button class="anf-news-close" id="anf-news-close" aria-label="Close">&times;</button>' +
         '<p class="anf-news-eyebrow">A Near Future</p>' +
-        '<h2 class="anf-news-head">Join the list.</h2>' +
-        '<p class="anf-news-sub">Monthly drops on the young builders, creatives, and founders shaping what\'s next. Free, no spam.</p>' +
+        '<h2 class="anf-news-head">The Near Future Weekly.</h2>' +
+        '<p class="anf-news-sub">Every Monday: Detroit\'s young builders, plus the grants, programs and deadlines open right now. Free.</p>' +
         '<form class="anf-news-form" id="anf-news-form" name="newsletter-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">' +
           '<input type="hidden" name="form-name" value="newsletter-signup">' +
           '<input type="hidden" name="bot-field">' +
@@ -50,7 +98,7 @@
           '<button type="submit" class="anf-news-btn">Join &rarr;</button>' +
         '</form>' +
         '<p class="anf-news-error" id="anf-news-error"></p>' +
-        '<p class="anf-news-success" id="anf-news-success">You\'re in. Check your inbox.</p>' +
+        '<p class="anf-news-success" id="anf-news-success">You\'re in. See you Monday.</p>' +
       '</div>';
     document.body.appendChild(wrapper.firstChild);
   }

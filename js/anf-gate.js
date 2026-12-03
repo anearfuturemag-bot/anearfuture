@@ -67,7 +67,7 @@
     '<div class="anf-gate-inner">' +
       '<p class="anf-gate-eyebrow">A Near Future</p>' +
       '<h2 class="anf-gate-head">Keep reading.</h2>' +
-      '<p class="anf-gate-sub">Join A Near Future, free. Be the first to read new features and stories from Detroit\'s next generation.</p>' +
+      '<p class="anf-gate-sub">Join The Near Future Weekly, free. Every Monday: Detroit\'s young builders, plus the grants, programs and deadlines open right now.</p>' +
       '<form class="anf-gate-form" id="anf-gate-form" method="POST" action="' + window.location.pathname + '">' +
         '<input type="hidden" name="form-name" value="' + FORM_NAME + '">' +
         '<input type="hidden" name="source" value="' + window.location.pathname + '">' +
