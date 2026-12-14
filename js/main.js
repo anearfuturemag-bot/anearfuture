@@ -38,6 +38,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ── CALENDAR LINK (added site-wide without rewriting every page) ──
+  (function(){
+    function add(container, tag){
+      if (!container || container.querySelector('a[href$="calendar.html"]')) return;
+      var after = container.querySelector('a[href$="articles.html"]');
+      var a = document.createElement('a'); a.href = '/calendar.html'; a.textContent = 'Calendar';
+      if (tag === 'li') { var li = document.createElement('li'); li.appendChild(a); var ref = after && after.closest('li'); ref ? ref.after(li) : container.appendChild(li); }
+      else { after ? after.after(a) : container.prepend(a); }
+    }
+    add(document.querySelector('.nav-links'));
+    add(document.querySelector('.nav-drawer'));
+    var fl = document.querySelector('.site-footer .footer-links'); add(fl, 'li');
+  })();
+
   // ── ACTIVE NAV LINK ─────────────────────
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a, .nav-drawer a').forEach(a => {
