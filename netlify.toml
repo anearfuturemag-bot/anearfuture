@@ -1,0 +1,49 @@
+# Send trailing-slash and nested page URLs (e.g. /contact/ or /contact/contact) back to the real page
+[[redirects]]
+  from = "/contact/:page"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/:page"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendar/:page"
+  to = "/calendar"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/join/:page"
+  to = "/join"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/partners/:page"
+  to = "/partners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/builders-board/:page"
+  to = "/builders-board"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/over-the-table/:page"
+  to = "/over-the-table"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/board-admin/:page"
+  to = "/board-admin"
+  status = 301
+  force = true
+
