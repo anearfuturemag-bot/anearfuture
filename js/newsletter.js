@@ -50,7 +50,7 @@
    A NEAR FUTURE — Newsletter Signup Card
    Self-contained: injects CSS + HTML if not present.
    Any page only needs: <script src="…/js/newsletter.js" defer></script>
-   Shows after 5s OR 25% scroll, submits to Netlify Forms.
+   Shows after 5s OR 25% scroll (stories: 75% scroll), submits to Netlify Forms.
 ══════════════════════════════════════════════════ */
 
 (function () {
@@ -129,12 +129,14 @@
     }
   }
 
-  /* ── Triggers: 5s timer, 25% scroll, exit intent ── */
-  setTimeout(showCard, 5000);
+  /* ── Triggers: 5s timer and 25% scroll (stories: 75% scroll), exit intent ── */
+  /* Story pages: never interrupt a read. Show only near the end. */
+  var isStory = !!document.querySelector('.article-body, .feature-body');
+  if (!isStory) setTimeout(showCard, 5000);
 
   window.addEventListener('scroll', function () {
     var pct = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
-    if (pct > 0.25) showCard();
+    if (pct > (isStory ? 0.75 : 0.25)) showCard();
   }, { passive: true });
 
   document.addEventListener('mouseleave', function (e) {
