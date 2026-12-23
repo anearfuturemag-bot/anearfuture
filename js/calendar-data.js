@@ -35,6 +35,16 @@ window.ANF_CALENDAR = [
     tags:["Ticketed"], note:"Public show days. Racing Day with the Detroit Grand Prix is Tuesday, Jan 19.",
     url:"https://detroitautoshow.com/" },
 
+  { type:"event", title:"MLK Day at The Wright", org:"Charles H. Wright Museum of African American History",
+    start:"2027-01-18", time:"10 AM to 5 PM", where:"The Wright Museum, 315 East Warren Ave",
+    tags:["Free","Families"], note:"Free admission and free events all day, including a family cycling ride with Tour de Troit at 11 AM (registration required). The ticketed prayer breakfast features Dr. Angela Davis.",
+    url:"https://www.thewright.org/mlk" },
+
+  { type:"event", title:"Building a Resilient Business", org:"TechTown Detroit",
+    start:"2027-01-25", time:"11:30 AM to 1 PM", where:"Huron Charter Township Office, 22950 Huron River Dr, New Boston",
+    tags:["Founders","Workshop"], note:"In-person workshop: assess your business's weak points and leave with a personal resiliency plan.",
+    url:"https://techtowndetroit.org/event/building-a-resilient-business-huron-twp/" },
+
   { type:"grant", title:"Kresge Artist Fellowships", org:"Kresge Arts in Detroit",
     deadline:"2027-01-14", amount:"$50,000 fellowships · $5,000 Gilda Awards",
     who:"Literary and visual artists, 18+, living in Wayne, Oakland or Macomb county for the past two years. Current degree students are not eligible.",
